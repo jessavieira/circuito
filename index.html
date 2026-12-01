@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circuito de uma ponte rolante</title>
+<style>
+:root{color-scheme:dark;--bg:#050a14;--panel:#0c1830;--fg:#e8eefc;--mut:#93a4c4;--card:#14264a;--bd:#1f3560;--acc:#6fb1ff;--warn:#f2a73a;--glow1:rgba(30,90,200,.35);--glow2:rgba(20,60,140,.25);--shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23378ADD' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M0 40H50V90H110'/%3E%3Cpath d='M160 120H120V70'/%3E%3Cpath d='M40 160V130H80'/%3E%3Ccircle cx='50' cy='40' r='3'/%3E%3Ccircle cx='110' cy='90' r='3'/%3E%3Ccircle cx='120' cy='70' r='3'/%3E%3Ccircle cx='80' cy='130' r='3'/%3E%3C/svg%3E");box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050a14;--panel:#0c1830;--fg:#e8eefc;--mut:#93a4c4;--card:#14264a;--bd:#1f3560;--acc:#6fb1ff;--warn:#f2a73a;--glow1:rgba(30,90,200,.35);--glow2:rgba(20,60,140,.25);--shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#050a14;--panel:#0c1830;--fg:#e8eefc;--mut:#93a4c4;--card:#14264a;--bd:#1f3560;--acc:#6fb1ff;--warn:#f2a73a;--glow1:rgba(30,90,200,.35);--glow2:rgba(20,60,140,.25);--shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(900px 420px at 12% -6%,var(--glow1),transparent 70%),radial-gradient(760px 420px at 100% 0,var(--glow2),transparent 70%),var(--pat),linear-gradient(180deg,#0b1d42 0%,#050a14 55%,#02050b 100%);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:28px;font-weight:500;letter-spacing:-.01em;margin:0 0 6px}
+p.lead{margin:0 0 16px;color:var(--mut);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+button{font:inherit;font-size:14px;color:var(--fg);background:var(--panel);border:1px solid var(--bd);border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:var(--shadow)}
+label{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;flex:1;min-width:220px}
+input[type=range]{flex:1;accent-color:var(--acc)}
+#warn{font-size:13px;color:var(--warn);min-height:18px;margin:0 0 6px}
+svg{display:block;width:100%;height:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--bd);box-shadow:var(--shadow);border-radius:14px;padding:12px 14px}
+.card .k{font-size:13px;color:var(--mut)}
+.card .v{font-size:22px;font-weight:500}
+.legend{font-size:13px;color:var(--mut);margin-top:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.panel,section{background:var(--panel);border:1px solid var(--bd);box-shadow:var(--shadow);border-radius:16px}
+.panel{padding:8px 10px}
+section{padding:20px 22px;margin-top:28px}
+h2{font-size:18px;font-weight:500;margin:0 0 10px}
+section p,section li{font-size:15px}
+section ol,section ul{padding-left:22px;margin:8px 0}
+section li{margin:4px 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:500}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+code{background:var(--card);padding:1px 5px;border-radius:4px}
+pre{background:var(--card);border-radius:8px;padding:12px;overflow-x:auto;margin:8px 0;line-height:1.5}
+.note{background:var(--card);border-radius:8px;padding:12px;font-size:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Circuito de uma ponte rolante</h1>
+<p class="lead">A chave S1 liga o circuito e o motor, e a chave S2 liga e desliga só o eletroímã, que prende a chapa de metal enquanto o motor leva a chapa de um lado para o outro. A animação está em câmera lenta, porque na realidade tudo acontece em milissegundos.</p>
+<div class="panel"><svg id="sv" viewBox="0 0 620 315" role="img" aria-label="Circuito com fonte, chave, motor e eletroímã em paralelo, com uma chave própria para o eletroímã">
+<g fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 80H130"/><path d="M190 80H400"/><path d="M460 80H530"/><path d="M70 80V170"/><path d="M70 210V300H530"/>
+<path d="M330 80V100"/><path d="M330 140V150"/><path d="M330 150a5 5 0 0 1 0 10a5 5 0 0 1 0 10a5 5 0 0 1 0 10a5 5 0 0 1 0 10"/><path d="M330 190V300"/>
+<path d="M530 80V100"/><path d="M530 140V150"/><path d="M530 150a5 5 0 0 1 0 10a5 5 0 0 1 0 10a5 5 0 0 1 0 10a5 5 0 0 1 0 10"/><path d="M530 190V300"/>
+<path d="M200 300H70" stroke-width="0"/>
+</g>
+<g id="dots"></g>
+<g fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="322" y="100" width="16" height="40"/><rect x="522" y="100" width="16" height="40"/>
+<circle cx="70" cy="190" r="20"/>
+<line id="blade" x1="130" y1="80" x2="186" y2="58"/>
+<line id="blade2" x1="400" y1="80" x2="456" y2="58"/>
+</g>
+<circle cx="330" cy="225" r="18" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.5"/>
+<text x="330" y="219" text-anchor="middle" dominant-baseline="central" style="font-size:12px;fill:var(--mut)">+</text>
+<text x="330" y="233" text-anchor="middle" dominant-baseline="central" style="font-size:12px;fill:var(--mut)">−</text>
+<g fill="var(--fg)"><circle cx="130" cy="80" r="3"/><circle cx="190" cy="80" r="3"/><circle cx="330" cy="80" r="3"/><circle cx="400" cy="80" r="3"/><circle cx="460" cy="80" r="3"/><circle cx="530" cy="80" r="3"/></g>
+<text x="70" y="183" text-anchor="middle" dominant-baseline="central" style="font-size:12px;fill:var(--mut)">+</text>
+<text x="70" y="198" text-anchor="middle" dominant-baseline="central" style="font-size:12px;fill:var(--mut)">−</text>
+<text id="tV" x="98" y="190" dominant-baseline="central" style="font-size:14px;fill:var(--fg)"></text>
+<text x="160" y="36" text-anchor="middle" style="font-size:14px;font-weight:500;fill:var(--fg)">S1</text>
+<text id="tS" x="160" y="52" text-anchor="middle" style="font-size:12px;fill:var(--mut)"></text>
+<text x="430" y="36" text-anchor="middle" style="font-size:14px;font-weight:500;fill:var(--fg)">S2</text>
+<text id="tS2" x="430" y="52" text-anchor="middle" style="font-size:12px;fill:var(--mut)"></text>
+<text x="330" y="62" text-anchor="middle" style="font-size:14px;font-weight:500;fill:var(--fg)">Motor JGY370</text>
+<text x="575" y="62" text-anchor="middle" style="font-size:14px;font-weight:500;fill:var(--fg)">Eletroímã</text>
+<text x="314" y="120" text-anchor="end" dominant-baseline="central" style="font-size:13px;fill:var(--fg)">Rm 5 Ω</text>
+<text x="314" y="170" text-anchor="end" dominant-baseline="central" style="font-size:13px;fill:var(--fg)">Lm 5 mH</text>
+<text x="310" y="225" text-anchor="end" dominant-baseline="central" style="font-size:13px;fill:var(--fg)">Em 3 V</text>
+<text x="514" y="120" text-anchor="end" dominant-baseline="central" style="font-size:13px;fill:var(--fg)">Re 12 Ω</text>
+<text x="514" y="170" text-anchor="end" dominant-baseline="central" style="font-size:13px;fill:var(--fg)">Le 50 mH</text>
+<g style="display:none"><path id="pmm" d="M70 190V80H330V300H70Z"/><path id="pme" d="M70 190V80H530V300H70Z"/></g>
+</svg></div>
+<div class="legend"><i style="background:var(--acc)"></i>Corrente vinda da fonte (chave ligada)</div>
+<section>
+<h2>O que é cada componente</h2>
+<p><b>Fonte V1 (12 V).</b> É a bateria ou fonte que fornece a energia. O lado positivo alimenta o circuito e o negativo é o caminho de volta.</p>
+<p><b>Chave S1.</b> Liga e desliga o circuito, como um botão. É ela que alimenta o motor. Num circuito real, essa chave seria um transistor ou MOSFET comandado pelo Arduino.</p>
+<p><b>Chave S2.</b> Fica só no ramo do eletroímã e liga e desliga ele, sem mexer no motor. Quando ela fecha, o eletroímã pega a chapa; quando abre, solta a chapa.</p>
+<p><b>Resistor (Rm e Re).</b> Representa a resistência do fio da bobina. Ele limita a corrente: quanto maior a resistência, menor a corrente. Rm é a do motor (cerca de 5 Ω) e Re é a do eletroímã (cerca de 12 Ω).</p>
+<p><b>Indutor (Lm e Le).</b> Representa o efeito magnético da bobina. Ele não deixa a corrente subir nem cair de uma vez, e ela muda aos poucos. Lm é a indutância do motor (cerca de 5 mH) e Le a do eletroímã (cerca de 50 mH).</p>
+<p><b>Fonte Em (força contraeletromotriz).</b> Existe só no motor. Quando o motor gira, ele também funciona como um gerador e cria uma tensão que se opõe à da fonte, o que reduz a corrente. Quanto mais rápido gira, maior ela é.</p>
+<p><b>Motor e eletroímã.</b> Na ponte rolante, os dois trabalham juntos. O eletroímã vira um ímã enquanto passa corrente e prende a chapa de metal, e o motor gira e leva a chapa de um lado para o outro. No desenho, cada um é um conjunto de peças: o motor é Rm + Lm + Em, e o eletroímã é Re + Le.</p>
+</section>
+</main>
+<script>
+var Is=76.9e-9,nn=1.45,Rs=0.042,Vt=0.02585,Ron=0.01;
+var Rm=5,Lm=0.005,Em=3,Re=12,Le=0.05;
+var V,Im0,Ie0,tauM,tauE,onWin,am=[],ae=[],dt=2e-6,tz=0.001,ts=0,playing=true,last=null;
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id)}
+function vd(i){return nn*Vt*Math.log(i/Is+1)+Rs*i}
+function fmt(x,d){return x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function prep(){
+ V=12;
+ Im0=Math.max(0,(V-Em)/(Rm+Ron));Ie0=V/(Re+Ron);
+ tauM=Lm/(Rm+Ron);tauE=Le/(Re+Ron);onWin=5*Math.max(tauM,tauE);
+ var im=Im0,ie=Ie0,n=0;am=[];ae=[];
+ while((im>1e-3||ie>1e-3)&&n<300000){
+  var id=(im+ie)/2,v=-vd(Math.max(id,1e-12));
+  var dm=(v-Rm*im-Em)/Lm,de=(v-Re*ie)/Le;
+  im=im>0?Math.max(0,im+dm*dt):0;ie=ie>0?Math.max(0,ie+de*dt):0;
+  if(im<1e-3)im=0;if(ie<1e-3)ie=0;
+  am.push(im);ae.push(ie);n++}
+ tz=Math.max(1e-4,n*dt);
+ $('tV').textContent='V1 '+fmt(V,0)+' V';
+ }
+var dg=$('dots');
+function mk(id,color){var p=$(id),L=p.getTotalLength(),n=Math.floor(L/26),a=[];for(var k=0;k<n;k++){var c=document.createElementNS(NS,'circle');c.setAttribute('r','3.5');c.setAttribute('fill',color);c.setAttribute('opacity','0');dg.appendChild(c);a.push(c)}return {p:p,L:L,a:a,off:0}}
+var sMM=mk('pmm','var(--acc)'),sME=mk('pme','var(--acc)');
+function place(s,active,speed,op,d){
+ s.off=(s.off+speed*d)%s.L;
+ for(var k=0;k<s.a.length;k++){
+  if(!active){s.a[k].setAttribute('opacity','0');continue}
+  var pos=(s.off+k*s.L/s.a.length)%s.L,pt=s.p.getPointAtLength(pos);
+  s.a[k].setAttribute('cx',pt.x);s.a[k].setAttribute('cy',pt.y);s.a[k].setAttribute('opacity',op)}
+}
+function state(t){
+ var s1=t>=1&&t<5,s2=t>=2&&t<4.2;
+ return {s1:s1,s2:s2,
+  im:s1?Im0*(1-Math.exp(-(t-1)/(tauM*150))):0,
+  ie:s2?Ie0*(1-Math.exp(-(t-2)/(tauE*150))):0}
+}
+function frame(now){
+ if(last===null)last=now;
+ var d=Math.min(0.05,(now-last)/1000);last=now;
+ if(playing){ts+=d;if(ts>6)ts=0}
+ var s=state(ts),im=s.im,ie=s.ie,tot=im+ie;
+  $('blade').setAttribute('x2',s.s1?'188':'186');
+ $('blade').setAttribute('y2',s.s1?'80':'58');
+ $('tS').textContent=s.s1?'ligada':'desligada';
+ $('blade2').setAttribute('x2',s.s2?'458':'456');
+ $('blade2').setAttribute('y2',s.s2?'80':'58');
+ $('tS2').textContent=s.s2?'ligada':'desligada';
+  var rm=Im0>0?im/Im0:0,re=Ie0>0?ie/Ie0:0;
+ place(sMM,s.s1&&im>0.001,30+260*rm,Math.min(1,0.3+0.7*rm),d);
+ place(sME,s.s2&&ie>0.001,30+260*re,Math.min(1,0.3+0.7*re),d);
+ requestAnimationFrame(frame);
+}
+prep();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
